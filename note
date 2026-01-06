@@ -1,0 +1,657 @@
+
+
+// import React from "react";
+// import img2 from "../assets/img2.svg";
+// import img from "../assets/img.svg";
+// import logo from "../assets/logo.svg";
+// import logo2 from "../assets/logo2.svg";
+// import { useNavigate } from "react-router-dom";
+
+// function First() {
+//   const navigate = useNavigate();
+//   return (
+//     <div
+//       className="flex bg-black justify-center items-center bg-center bg-cover w-full h-screen"
+//       style={{ backgroundImage: `url(${img2})` }}
+//     >
+//       <div className="flex flex-col justify-between items-center gap-2">
+//         <div className="relative">
+//           <img src={img} alt="" />
+
+//           <img
+//             src={logo}
+//             alt=""
+//             className=" rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 backdrop-blur-sm"
+//           />
+
+//           <img
+//             src={logo2}
+//             alt=""
+//             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+//           />
+//         </div>
+
+//         <div className="flex items-center  ">
+//           <h1 className="flex text-white text-center text-2xl  mt-5">
+//             Welcome To Chef Kitchen
+//           </h1>
+//         </div>
+
+//         <h3 className="font-[montserrat]  font-normal md:text-center text-[16px] px-5 leading-none text-white/60 text-start">
+//           Check out the awesome food experience! It's super fresh, quick, and
+//           oh-so tasty!
+//         </h3>
+
+//         <button 
+//         onClick={() => navigate("/menu")}
+        
+//         className="bg-amber-600 text-white sm:text-lg md:text-xl sm:px-20 md:px-32  font-normal mt-10 hover:bg-amber-500 mb-10 px-20 py-2">
+
+//           Explore Menu
+//         </button>
+//       </div>
+
+//     </div>
+//   );
+// }
+
+// export default First;
+
+
+
+
+
+// import { useState, useEffect } from "react";
+// import Sidebar from "./Navbar";
+// import Home from "./Home";
+
+// import { FaShoppingCart } from "react-icons/fa";
+// import Order from "./Order";
+
+
+
+
+// function Dashboard() {
+//   // ✅ Load from localStorage
+//   const [orders, setOrders] = useState(() => {
+//     const saved = localStorage.getItem("orders");
+//     return saved ? JSON.parse(saved) : [];
+//   });
+
+//   // ✅ Save to localStorage
+//   useEffect(() => {
+//     localStorage.setItem("orders", JSON.stringify(orders));
+//   }, [orders]);
+
+//   // ADD ITEM 
+//   const addOrder = (item) => {
+//     setOrders((prev) => {
+//       const existing = prev.find((o) => o.id === item.id);
+
+//       if (existing) {
+//         return prev.map((o) =>
+//           o.id === item.id ? { ...o, qty: o.qty + 1 } : o
+//         );
+//       }
+
+//       return [
+//         ...prev,
+//         {
+//           id: item.id,
+//           name: item.name,
+//           img: item.img,
+//           price: Number(item.price),
+//           qty: 1,
+//           note: "",
+//         },
+//       ];
+//     });
+//   };
+
+//   // DELETE
+//   const deleteOrder = (id) => {
+//     setOrders((prev) => prev.filter((item) => item.id !== id));
+//   };
+
+//   // QTY CHANGE
+//   const updateQty = (id, type) => {
+//     setOrders((prev) =>
+//       prev
+//         .map((item) => {
+//           if (item.id === id) {
+//             const newQty =
+//               type === "inc" ? item.qty + 1 : item.qty - 1;
+//             return newQty <= 0 ? null : { ...item, qty: newQty };
+//           }
+//           return item;
+//         })
+//         .filter(Boolean)
+//     );
+//   };
+
+//   // ✅ CLEAR ALL
+//   const clearOrders = () => {
+//     setOrders([]);
+//   };
+//   // total count
+//   const [showCart, setShowCart] = useState(false);
+
+//   const cartCount = orders.reduce(
+//   (sum, item) => sum + item.qty,
+//   0
+// );
+
+
+
+
+//   return (
+//     <div className="flex h-screen bg-[#1f2433] text-white">
+
+//       <div className="hidden md:block w-22.5 bg-[#1f1d2b] shrink-0">
+//         <Sidebar />
+//       </div>
+
+//       <div className="flex flex-1 overflow-hidden">
+
+//         <div className="flex-1 overflow-y-auto hide-scrollbar">
+//           <Home addOrder={addOrder} />
+//         </div>
+
+//       {showCart && (
+//   <div
+//     className="fixed inset-0 z-40 flex justify-end bg-black/40"
+//     onClick={() => setShowCart(false)}
+//   >
+//     <div
+//       className="w-90 bg-[#1f1d2b] h-full"
+//       onClick={(e) => e.stopPropagation()}
+//     >
+//       <Order
+//         orders={orders}
+//         onDelete={deleteOrder}
+//         onQtyChange={updateQty}
+//         onClear={clearOrders}
+//         onClose={() => setShowCart(false)}
+//       />
+//     </div>
+//   </div>
+// )}
+
+//       {!showCart && (
+//   <button
+//     onClick={() => setShowCart(true)}
+//     className={`fixed top-8 right-6 w-12 h-12 rounded-full z-50 flex items-center justify-center
+     
+//       ${
+//         cartCount > 0
+//           ? "bg-orange-500 animate-pulse"
+//           : "bg-[#2a2f42]"
+//       }
+
+//     `}
+    
+    
+//   >
+//     {/* Cart Icon */}
+//     <FaShoppingCart className="text-xl text-white" />
+
+//     {/* Count Badge */}
+//     {cartCount > 0 && (
+//       <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
+//         {cartCount}
+//       </span>
+//     )}
+//   </button>
+// )}
+
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default Dashboard;
+
+
+
+
+
+// import React, { useState } from "react";
+// import { FaSearch } from "react-icons/fa";
+
+// import noodles from "../assets/foodimg/noodles.svg";
+// import friedrice from "../assets/foodimg/friedrice.svg";
+// import instantnoodles from "../assets/foodimg/instantnoodles.svg";
+// import spinach from "../assets/foodimg/spinach.svg";
+// import omleterice from "../assets/foodimg/omleterice.svg";
+// import specialomlete from "../assets/foodimg/specialomlete.svg";
+// import seafoodnoodles from "../assets/foodimg/seafoodnoodles.svg";
+// import saltedpasta from "../assets/foodimg/saltedpasta.svg";
+// import beef from "../assets/foodimg/beef.svg";
+
+// function Home({ addOrder }) {
+//   const [selectedSize, setSelectedSize] = useState({});
+//   const [activeTab, setActiveTab] = useState(1);
+//   const [search, setSearch] = useState("");
+
+//   const [orderType, setOrderType] = useState("Dine In");
+//   const [openType, setOpenType] = useState(false);
+
+//   const tabs = [
+//     { id: 1, name: "Today Special" },
+//     { id: 2, name: "Our Specials" },
+//     { id: 3, name: "South Indian Special" },
+//   ];
+
+//   const dishes = [
+
+//     // item1
+//     {
+//       id: 1,
+//       name: "Healthy noodle with spinach leaf",
+//       img: noodles,
+//       price: "25.00 AED",
+//       bowls: 22,
+//       category: 1,
+//     },
+
+//      {
+//       id: 1,
+//       name: "Healthy noodle with spinach leaf",
+//       img: noodles,
+//       price: "25.00 AED",
+//       bowls: 22,
+//       category: 2,
+//     },
+
+// // item2
+//     {
+//       id: 2,
+//       name: "noodle soup with shredded meat",
+//       img: friedrice,
+//       price: "25.00 AED",
+//       bowls: 13,
+//       category: 1,
+//     },
+//      {
+//       id: 2,
+//       name: "noodle soup with shredded meat",
+//       img: friedrice,
+//       price: "25.00 AED",
+//       bowls: 13,
+//       category: 2,
+//     },
+
+// // item3
+//     {
+//       id: 3,
+//       name: "spicy sour soup with shrimp",
+//       img: instantnoodles,
+//       price: "25.00 AED",
+//       bowls: 17,
+//       category: 1,
+//     },
+
+
+//     // item4
+//     {
+//       id: 4,
+//       name: "Healthy biriyani with omelet",
+//       img: spinach,
+//       price: "25.00 AED",
+//       bowls: 22,
+//       category: 1,
+//     },
+//      {
+//       id: 4,
+//       name: "Healthy biriyani with omelet",
+//       img: spinach,
+//       price: "25.00 AED",
+//       bowls: 22,
+//       category: 3,
+//     },
+
+
+//     // item5
+//     {
+//       id: 5,
+//       name: "Hot spicy fried rice with omelet",
+//       img: omleterice,
+//       price: "25.00 AED",
+//       bowls: 13,
+//       category: 1,
+//     },
+//      {
+//       id: 5,
+//       name: "Hot spicy fried rice with omelet",
+//       img: omleterice,
+//       price: "25.00 AED",
+//       bowls: 13,
+//       category: 3,
+//     },
+
+
+
+//     // item6
+//     {
+//       id: 6,
+//       name: "Spicy noodle with special omelet",
+//       img: specialomlete,
+//       price: "25.00 AED",
+//       bowls: 17,
+//       category: 1,
+//     },
+//     {
+//       id: 6,
+//       name: "Spicy noodle with special omelet",
+//       img: specialomlete,
+//       price: "25.00 AED",
+//       bowls: 17,
+//       category: 2,
+//     },
+
+
+//     // item7
+//     {
+//       id: 7,
+//       name: "Spicy seasoned seafood noodles",
+//       img: seafoodnoodles,
+//       price: "25.00 AED",
+//       bowls: 20,
+//       category: 1,
+//     },
+//      {
+//       id: 7,
+//       name: "Spicy seasoned seafood noodles",
+//       img: seafoodnoodles,
+//       price: "25.00 AED",
+//       bowls: 20,
+//       category: 2,
+//     },
+
+
+//     // item8
+//     {
+//       id: 8,
+//       name: "Salted pasta with breadcrumbs",
+//       img: saltedpasta,
+//       price: "25.00 AED",
+//       bowls: 11,
+//       category: 1,
+//     },
+//      {
+//       id: 8,
+//       name: "Salted pasta with breadcrumbs",
+//       img: saltedpasta,
+//       price: "25.00 AED",
+//       bowls: 11,
+//       category: 2,
+//     },
+
+
+
+//     // item9
+//     {
+//       id: 9,
+//       name: "Beef dumbling in hot and sour soup",
+//       img: beef,
+//       price: "25.00 AED",
+//       bowls: 16,
+//       category: 1,
+//     },
+//     {
+//       id: 9,
+//       name: "Beef dumbling in hot and sour soup",
+//       img: beef,
+//       price: "25.00 AED",
+//       bowls: 16,
+//       category: 3,
+//     },
+//   ];
+
+//  const filteredDishes = dishes.filter(
+//   (dish) =>
+//     dish.category === activeTab &&
+//     dish.name.toLowerCase().includes(search.toLowerCase())
+// );
+
+
+//   const handleSizeChange = (id, size) => {
+//     setSelectedSize((prev) => ({
+//       ...prev,
+//       [id]: size,
+//     }));
+//   };
+
+//   return (
+//     /*  MAIN CONTAINER — full height + column layout */
+//     <div className="h-screen bg-[#1f2433] text-white p-4 sm:p-6 flex flex-col">
+      
+//       {/* HEADER */}
+//       <div className="flex items-center justify-between  mr-15 mt-2">
+//         <div>
+//           <h1 className="text-2xl font-bold">Chef Kitchen</h1>
+//           <p className="text-gray-400 text-sm">Tuesday, 2 March 2024</p>
+//         </div>
+
+//         <div className="relative">
+//           <input
+//             value={search}
+//             onChange={(e) => setSearch(e.target.value)}
+//             placeholder="Search for food..."
+//             className="w-60 rounded-xl bg-[#2a2f42] border border-[#343a52] pl-10 pr-4 py-2 text-sm placeholder-gray-400 focus:outline-none"
+//           />
+//           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+//             <FaSearch />
+//           </span>
+//         </div>
+//       </div>
+
+//       {/* TABS */}
+//       <div className="flex gap-8 border-b mt-5 border-gray-300">
+//         {tabs.map((tab) => (
+//           <button
+//             key={tab.id}
+//             onClick={() => setActiveTab(tab.id)}
+//             className="relative pb-2"
+//           >
+//             <span
+//               className={`text-base font-medium transition-colors duration-300 ${
+//                 activeTab === tab.id ? "text-orange-500" : "text-gray-500"
+//               }`}
+//             >
+//               {tab.name}
+//             </span>
+
+//             {activeTab === tab.id && (
+//               <span className="absolute left-0 -bottom-0.5 w-full h-0.75 bg-orange-500 rounded-full"></span>
+//             )}
+//           </button>
+//         ))}
+//       </div>
+
+//       {/* CHOOSE DISHES + ORDER TYPE */}
+//       <div className="flex justify-between mt-6">
+//         <h2 className="text-xl font-semibold">Choose Dishes</h2>
+
+//         <div className="relative">
+//           <button
+//             onClick={() => setOpenType(!openType)}
+//             className="flex items-center justify-between gap-2 bg-[#2a2f42] border border-[#343a52] px-6 py-2 rounded-xl text-sm text-gray-300 min-w-35"
+//           >
+//             {orderType}
+//             <span>▾</span>
+//           </button>
+
+//           {openType && (
+//             <div className="absolute right-0 mt-2 w-full bg-[#2a2f42] border border-[#343a52] rounded-xl overflow-hidden z-20">
+//               {["Dine In", "Take Away", "Delivery"].map((type) => (
+//                 <button
+//                   key={type}
+//                   onClick={() => {
+//                     setOrderType(type);
+//                     setOpenType(false);
+//                   }}
+//                   className="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-[#323854]"
+//                 >
+//                   {type}
+//                 </button>
+//               ))}
+//             </div>
+//           )}
+//         </div>
+//       </div>
+
+//       {/*SCROLL ONLY DISHES */}
+//       <div className="flex-1 overflow-y-auto hide-scrollbar mt-6">
+//         <div className="grid grid-cols-2 mt-6 lg:grid-cols-3 gap-4 sm:gap-16">
+//           {filteredDishes.length > 0 ? (
+//             filteredDishes.map((item) => (
+//               <div
+//                 key={item.id}
+//                 className="bg-[#2a2f42] rounded-2xl p-4 text-center"
+//               >
+//                 <div className="flex justify-center -mt-10">
+//                   <img
+//                     src={item.img}
+//                     alt={item.name}
+//                     className={`transition-all duration-300 object-contain
+//                       ${
+//                         selectedSize[item.id] === "S"
+//                           ? "w-24 h-24 scale-95"
+//                           : selectedSize[item.id] === "L"
+//                           ? "w-24 h-24 scale-105"
+//                           : "w-24 h-24"
+//                       }`}
+//                   />
+//                 </div>
+
+//                 <h3 className="mt-4 text-sm font-medium">{item.name}</h3>
+//                 <p className="text-green-400 mt-2 text-sm">{item.price}</p>
+//                 <p className="text-gray-400 text-xs">
+//                   {item.bowls} Bowls available
+//                 </p>
+
+//                 <div className="flex gap-2 mt-4 justify-center">
+//                   {["S", "M", "L"].map((size) => (
+//                     <button
+//                       key={size}
+//                       onClick={() => handleSizeChange(item.id, size)}
+//                       className={`px-3 py-1 rounded-lg border ${
+//                         selectedSize[item.id] === size
+//                           ? "bg-orange-500 border-orange-500"
+//                           : "border-[#3a405a]"
+//                       }`}
+//                     >
+//                       {size}
+//                     </button>
+//                   ))}
+//                 </div>
+
+//                 <button
+//                   onClick={() =>
+//                     addOrder({
+//                       id: item.id,
+//                       name: item.name,
+//                       img: item.img,
+//                       price: parseFloat(item.price),
+//                     })
+//                   }
+//                   className="mt-4 bg-orange-500 hover:bg-orange-600 px-6 py-2 rounded-xl transition active:scale-95 active:shadow-inner"
+//                 >
+//                   Add
+//                 </button>
+//               </div>
+//             ))
+//           ) : (
+//             <div className="col-span-3 text-center py-10 text-gray-400">
+//               No dishes found
+//             </div>
+//           )}
+//         </div>
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default Home;
+
+
+
+
+// import React, { useState } from 'react'
+// import Vector from '../assets/logo3.svg'
+// import HomeIcon from '../assets/icons/HomeIcon.jsx'
+// import CouponIcon from '../assets/icons/CouponIcon.jsx'
+// import WhiteListIcon from '../assets/icons/WhiteListIcon.jsx'
+// import EmailIcon from '../assets/icons/EmailIcon.jsx'
+// import NotificationIcon from '../assets/icons/NotificationIcon.jsx'
+// import exit from '../assets/logo9.svg'
+// import { useNavigate } from 'react-router-dom'
+
+// const Navbar = () => {
+//   const buttonCollection = [
+//     HomeIcon,
+//     CouponIcon,
+//     WhiteListIcon,
+//     EmailIcon,
+//     NotificationIcon,
+//   ]
+
+//   const [activeIndex, setActiveIndex] = useState(1)
+//   const navigate = useNavigate()
+
+//   return (
+//     <nav className="hidden md:flex w-24 min-h-screen bg-[#1F1D2B] flex-col items-center py-6 gap-6 fixed">
+      
+//       {/* Logo */}
+//       <div className=" w-10 h-10 flex items-center justify-center">
+//         <img src={Vector} alt="Chef Kitchen Logo" className="object-contain" />
+//       </div>
+
+//       {/* Buttons */}
+//       {buttonCollection.map((Icon, index) => (
+//         <div
+//           key={index}
+//           className="rounded-l-2xl relative w-full pl-2 h-20 flex items-center justify-center"
+//         >
+//           <button
+//             onClick={() => setActiveIndex(index)}
+//             className={`cursor-pointer rounded-l-2xl relative w-full h-20 flex items-center justify-center
+//               ${index === activeIndex ? 'bg-[#1f2433]' : ''}`}
+//           >
+//            <div className={`rounded flex items-center justify-center m-2  w-10 h-10
+//             ${index === activeIndex ? 'bg-orange-500 shadow-[0px_8px_24px_0px_#EA7C6952]' : ''}`}>
+//             <Icon
+//               className={`w-5 h-5 ${
+//                 index === activeIndex ? 'text-white ' : 'text-orange-500'
+//               }`}
+//             />
+//             {index === activeIndex && (
+//               <>
+//                 <span className="w-5 h-5 bg-[#1F1D2B] z-20 absolute -top-5 right-0 rounded-br-2xl" />
+//                 <span className="w-5 h-5 bg-[#1f2433] absolute -top-5 right-0" />
+
+//                 <span className="w-5 h-5 bg-[#1F1D2B] z-20 absolute -bottom-5 right-0 rounded-tr-2xl" />
+//                 <span className="w-5 h-5 bg-[#1f2433] absolute -bottom-5 right-0" />
+//               </>
+              
+//             )}
+//             </div>
+//           </button>
+//         </div>
+//       ))}
+
+//       {/* Exit */}
+//            <div className="mt-auto ">
+//         <button
+//           onClick={() => navigate('/')}
+//           className="flex items-center justify-center hover:bg-[#1f2433] px-4 py-2 rounded-xl"
+//         >
+//           <img src={exit} alt="exit" />
+//         </button>
+//       </div>
+//     </nav>
+//   )
+// }
+
+// export default Navbar
